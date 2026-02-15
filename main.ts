@@ -1,5 +1,6 @@
-irRemote.connectInfrared(DigitalPin.P0)
+irRemote.connectInfrared(DigitalPin.P16)
 basic.forever(function on_forever() {
+    serial.writeNumber(irRemote.returnIrButton())
     if (irRemote.isIrButtonPressed(IrButton.Ok)) {
         serial.writeString("TEST")
     }
